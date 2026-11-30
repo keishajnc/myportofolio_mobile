@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
@@ -78,6 +79,22 @@ class LeftDrawer extends StatelessWidget {
               );
             },
           ),
+          for (final add in [false, true])
+            ListTile(
+              leading: Icon(
+                add ? Icons.add_circle_outline : Icons.work_outline,
+              ),
+              title: Text(add ? 'Tambah Experience' : 'Lihat Experience'),
+              onTap: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.pushReplacement(
+                  MaterialPageRoute(
+                    builder: (_) => ExperienceListScreen(openForm: add),
+                  ),
+                );
+              },
+            ),
           ListTile(
             leading: Icon(isLoggedIn ? Icons.logout : Icons.login),
             title: Text(isLoggedIn ? 'Logout' : 'Login'),

@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Text(
-                'Login dengan akun Django. Menambah proyek memerlukan akun superuser.',
+                'Login dengan akun Django. Menambah data portofolio memerlukan akun superuser.',
               ),
               const SizedBox(height: 16),
               TextFormField(

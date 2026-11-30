@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
+import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/models/project.dart';
 
 class ApiException implements Exception {
@@ -62,6 +63,38 @@ class ApiClient {
     );
   }
 
+  Future<List<Experience>> getExperiences() async {
+    final response = await _client
+        .get(
+          _uri('/api/v1/experiences/'),
+          headers: const {'Accept': 'application/json'},
+        )
+        .timeout(_timeout);
+    _ensureSuccess(response);
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
+    return decoded
+        .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _client
+        .post(
+          _uri('/api/v1/experiences/'),
+          headers: {..._jsonHeaders, 'Authorization': 'Token $token'},
+          body: jsonEncode(experience.toJson()),
+        )
+        .timeout(_timeout);
+    _ensureSuccess(response);
+    return Experience.fromJson(
+      jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+    );
+  }
+
   Future<String> obtainToken(String username, String password) async {
     final response = await _client
         .post(
@@ -106,7 +139,7 @@ String apiErrorMessage(Object error) {
         'Data tidak valid. Periksa isian atau username dan password (400).',
       401 => 'Sesi berakhir. Silakan login kembali (401).',
       403 =>
-        'Hanya superuser pemilik portofolio yang dapat menyimpan proyek (403).',
+        'Akun ini tidak memiliki izin untuk menyimpan data portofolio (403).',
       404 => 'Endpoint API tidak ditemukan. Periksa alamat backend (404).',
       _ =>
         'Server gagal memproses permintaan (${error.statusCode}). Coba lagi.',

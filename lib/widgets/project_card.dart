@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
@@ -17,6 +18,18 @@ class ItemCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: () async {
+          if (item.name == 'Lihat Experience' ||
+              item.name == 'Tambah Experience') {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ExperienceListScreen(
+                  openForm: item.name == 'Tambah Experience',
+                ),
+              ),
+            );
+            return;
+          }
           if (item.name == 'Logout') {
             await logoutWithFeedback(context);
             return;
